@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climatovate Backend - Option B</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1a202c;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 1200px;
+        }
+        h1 {
+            text-align: center;
+            color: #38ef7d;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+        .option-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f6ad55;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 2em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(246, 173, 85, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="option-label">OPTION B</div>
+        <h1>🌍 Climatovate Backend</h1>
+        <p class="subtitle">Sprint-Based Modular Architecture</p>
+        
+        <svg width="1100" height="850" viewBox="0 0 1100 850" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background -->
+            <defs>
+                <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#2d3748;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1a202c;stop-opacity:1" />
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            
+            <rect width="1100" height="850" fill="url(#darkGrad)" rx="10"/>
+            
+            <!-- Sprint 1: Data Ingestion -->
+            <g id="sprint1">
+                <rect x="50" y="50" width="320" height="220" fill="#2c5282" rx="15" stroke="#38ef7d" stroke-width="3"/>
+                <text x="210" y="85" text-anchor="middle" fill="#38ef7d" font-size="22" font-weight="bold">SPRINT 1</text>
+                <text x="210" y="110" text-anchor="middle" fill="#90cdf4" font-size="16">Data Ingestion</text>
+                
+                <rect x="70" y="130" width="260" height="50" fill="#4299e1" rx="8"/>
+                <text x="200" y="160" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Weather API Integration</text>
+                
+                <rect x="70" y="190" width="120" height="40" fill="#3182ce" rx="8"/>
+                <text x="130" y="215" text-anchor="middle" fill="white" font-size="12">Exponential Backoff</text>
+                
+                <rect x="200" y="190" width="130" height="40" fill="#3182ce" rx="8"/>
+                <text x="265" y="215" text-anchor="middle" fill="white" font-size="12">Time-Series DB</text>
+            </g>
+            
+            <!-- Sprint 2: Risk & PDI Engine -->
+            <g id="sprint2">
+                <rect x="390" y="50" width="320" height="220" fill="#742a2a" rx="15" stroke="#f6ad55" stroke-width="3"/>
+                <text x="550" y="85" text-anchor="middle" fill="#f6ad55" font-size="22" font-weight="bold">SPRINT 2</text>
+                <text x="550" y="110" text-anchor="middle" fill="#fc8181" font-size="16">Risk & PDI Engine</text>
+                
+                <rect x="410" y="130" width="120" height="50" fill="#e53e3e" rx="8"/>
+                <text x="470" y="160" text-anchor="middle" fill="white" font-size="13" font-weight="bold">CRI Engine</text>
+                
+                <rect x="540" y="130" width="150" height="50" fill="#c53030" rx="8"/>
+                <text x="615" y="160" text-anchor="middle" fill="white" font-size="13" font-weight="bold">PDI Detection</text>
+                
+                <rect x="410" y="190" width="120" height="40" fill="#9b2c2c" rx="8"/>
+                <text x="470" y="215" text-anchor="middle" fill="white" font-size="11">Fungal Risk</text>
+                
+                <rect x="540" y="190" width="150" height="40" fill="#9b2c2c" rx="8"/>
+                <text x="615" y="215" text-anchor="middle" fill="white" font-size="11">Pest Migration</text>
+            </g>
+            
+            <!-- Sprint 3: Prescriptive Actions & RBAC -->
+            <g id="sprint3">
+                <rect x="730" y="50" width="320" height="220" fill="#22543d" rx="15" stroke="#68d391" stroke-width="3"/>
+                <text x="890" y="85" text-anchor="middle" fill="#68d391" font-size="22" font-weight="bold">SPRINT 3</text>
+                <text x="890" y="110" text-anchor="middle" fill="#9ae6b4" font-size="16">Actions & RBAC</text>
+                
+                <rect x="750" y="130" width="120" height="50" fill="#38a169" rx="8"/>
+                <text x="810" y="160" text-anchor="middle" fill="white" font-size="13" font-weight="bold">IPM Logic</text>
+                
+                <rect x="880" y="130" width="150" height="50" fill="#2f855a" rx="8"/>
+                <text x="955" y="160" text-anchor="middle" fill="white" font-size="13" font-weight="bold">SMS Alerts</text>
+                
+                <rect x="750" y="190" width="280" height="40" fill="#276749" rx="8"/>
+                <text x="890" y="215" text-anchor="middle" fill="white" font-size="11">RBAC: B2C | B2B | B2G</text>
+            </g>
+            
+            <!-- Core Architecture -->
+            <g id="core">
+                <rect x="50" y="320" width="1000" height="180" fill="#4a5568" rx="15" stroke="#cbd5e0" stroke-width="2"/>
+                <text x="550" y="355" text-anchor="middle" fill="#e2e8f0" font-size="20" font-weight="bold">CORE ARCHITECTURE</text>
+                
+                <!-- Services -->
+                <rect x="80" y="380" width="180" height="100" fill="#805ad5" rx="10"/>
+                <text x="170" y="410" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Services Layer</text>
+                <text x="170" y="435" text-anchor="middle" fill="#e9d8fd" font-size="11">• Weather Service</text>
+                <text x="170" y="455" text-anchor="middle" fill="#e9d8fd" font-size="11">• Risk Service</text>
+                <text x="170" y="475" text-anchor="middle" fill="#e9d8fd" font-size="11">• PDI Service</text>
+                
+                <!-- Middleware -->
+                <rect x="290" y="380" width="180" height="100" fill="#d69e2e" rx="10"/>
+                <text x="380" y="410" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Middleware</text>
+                <text x="380" y="435" text-anchor="middle" fill="#fefcbf" font-size="11">• JWT Auth</text>
+                <text x="380" y="455" text-anchor="middle" fill="#fefcbf" font-size="11">• RBAC</text>
+                <text x="380" y="475" text-anchor="middle" fill="#fefcbf" font-size="11">• Rate Limiting</text>
+                
+                <!-- Routes -->
+                <rect x="500" y="380" width="180" height="100" fill="#dd6b20" rx="10"/>
+                <text x="590" y="410" text-anchor="middle" fill="white" font-size="15" font-weight="bold">API Routes</text>
+                <text x="590" y="435" text-anchor="middle" fill="#feebc8" font-size="11">• /auth</text>
+                <text x="590" y="455" text-anchor="middle" fill="#feebc8" font-size="11">• /risk</text>
+                <text x="590" y="475" text-anchor="middle" fill="#feebc8" font-size="11">• /ipm</text>
+                
+                <!-- Jobs -->
+                <rect x="710" y="380" width="150" height="100" fill="#319795" rx="10"/>
+                <text x="785" y="410" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Jobs</text>
+                <text x="785" y="435" text-anchor="middle" fill="#b2f5ea" font-size="11">• Weather Ingest</text>
+                <text x="785" y="455" text-anchor="middle" fill="#b2f5ea" font-size="11">• PDI Analysis</text>
+                <text x="785" y="475" text-anchor="middle" fill="#b2f5ea" font-size="11">• Alerts</text>
+                
+                <!-- Config -->
+                <rect x="890" y="380" width="140" height="100" fill="#e53e3e" rx="10"/>
+                <text x="960" y="410" text-anchor="middle" fill="white" font-size="15" font-weight="bold">Config</text>
+                <text x="960" y="435" text-anchor="middle" fill="#fed7d7" font-size="11">• Database</text>
+                <text x="960" y="455" text-anchor="middle" fill="#fed7d7" font-size="11">• Redis</text>
+            </g>
+            
+            <!-- Data Storage -->
+            <g id="storage">
+                <rect x="50" y="550" width="480" height="120" fill="#1a365d" rx="15" stroke="#63b3ed" stroke-width="2"/>
+                <text x="290" y="585" text-anchor="middle" fill="#90cdf4" font-size="18" font-weight="bold">DATA STORAGE</text>
+                
+                <rect x="80" y="605" width="200" height="50" fill="#2c5282" rx="8"/>
+                <text x="180" y="635" text-anchor="middle" fill="white" font-size="14">PostgreSQL + Prisma</text>
+                
+                <rect x="300" y="605" width="200" height="50" fill="#c53030" rx="8"/>
+                <text x="400" y="635" text-anchor="middle" fill="white" font-size="14">Redis Cache</text>
+            </g>
+            
+            <!-- External Integrations -->
+            <g id="external">
+                <rect x="570" y="550" width="480" height="120" fill="#234e52" rx="15" stroke="#81e6d9" stroke-width="2"/>
+                <text x="810" y="585" text-anchor="middle" fill="#81e6d9" font-size="18" font-weight="bold">EXTERNAL INTEGRATIONS</text>
+                
+                <rect x="600" y="605" width="200" height="50" fill="#2c7a7b" rx="8"/>
+                <text x="700" y="635" text-anchor="middle" fill="white" font-size="14">Weather API</text>
+                
+                <rect x="820" y="605" width="200" height="50" fill="#285e61" rx="8"/>
+                <text x="920" y="635" text-anchor="middle" fill="white" font-size="14">Twilio SMS</text>
+            </g>
+            
+            <!-- Key Metrics -->
+            <g id="metrics">
+                <rect x="50" y="720" width="1000" height="100" fill="#2d3748" rx="15" stroke="#38ef7d" stroke-width="2"/>
+                <text x="550" y="755" text-anchor="middle" fill="#38ef7d" font-size="20" font-weight="bold">PRODUCTION READY</text>
+                
+                <text x="150" y="790" text-anchor="middle" fill="#68d391" font-size="13">⚡ Serverless</text>
+                <text x="300" y="790" text-anchor="middle" fill="#68d391" font-size="13">🔒 Secure RBAC</text>
+                <text x="450" y="790" text-anchor="middle" fill="#68d391" font-size="13">📊 Real-time PDI</text>
+                <text x="600" y="790" text-anchor="middle" fill="#68d391" font-size="13">📱 SMS Alerts</text>
+                <text x="750" y="790" text-anchor="middle" fill="#68d391" font-size="13">🚀 Scalable</text>
+                <text x="900" y="790" text-anchor="middle" fill="#68d391" font-size="13">💾 Cached</text>
+            </g>
+            
+            <!-- Connection Lines -->
+            <path d="M 210 270 L 210 320" stroke="#38ef7d" stroke-width="2" stroke-dasharray="5,5"/>
+            <path d="M 550 270 L 550 320" stroke="#f6ad55" stroke-width="2" stroke-dasharray="5,5"/>
+            <path d="M 890 270 L 890 320" stroke="#68d391" stroke-width="2" stroke-dasharray="5,5"/>
+            
+            <path d="M 290 500 L 290 550" stroke="#63b3ed" stroke-width="2" stroke-dasharray="5,5"/>
+            <path d="M 810 500 L 810 550" stroke="#81e6d9" stroke-width="2" stroke-dasharray="5,5"/>
+        </svg>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <span class="badge">Express.js</span>
+            <span class="badge">Prisma ORM</span>
+            <span class="badge">JWT Security</span>
+            <span class="badge">Redis</span>
+            <span class="badge">Twilio</span>
+            <span class="badge">Modular Design</span>
+        </div>
+    </div>
+</body>
+</html>

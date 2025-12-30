@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  B2C_FARMER
+  B2B_ENTERPRISE
+  B2G_GOVERNMENT
+  ADMIN
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum OutbreakType {
+  FUNGAL
+  PEST
+  BACTERIAL
+  VIRAL
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  name          String
+  phone         String?
+  role          UserRole @default(B2C_FARMER)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  assets        Asset[]
+  riskScores    RiskScore[]
+  
+  @@index([email])
+  @@index([role])
+}
+
+model Asset {
+  id            String   @id @default(uuid())
+  userId        String
+  name          String
+  cropType      String
+  location      Json
+  area          Float
+  plantingDate  DateTime?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weatherData   RawWeatherData[]
+  riskScores    RiskScore[]
+  outbreaks     PestDiseaseOutbreak[]
+  
+  @@index([userId])
+  @@index([cropType])
+}
+
+model RawWeatherData {
+  id              String   @id @default(uuid())
+  assetId         String
+  timestamp       DateTime
+  temperature     Float
+  humidity        Float
+  precipitation   Float
+  leafWetness     Float?
+  windSpeed       Float?
+  pressure        Float?
+  createdAt       DateTime @default(now())
+  
+  asset           Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  
+  @@index([assetId, timestamp])
+  @@index([timestamp])
+}
+
+model RiskScore {
+  id              String    @id @default(uuid())
+  assetId         String
+  userId          String
+  cropRiskIndex   Float
+  riskLevel       RiskLevel
+  factors         Json
+  calculatedAt    DateTime  @default(now())
+  
+  asset           Asset     @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([assetId])
+  @@index([userId])
+  @@index([calculatedAt])
+}
+
+model PestDiseaseOutbreak {
+  id              String       @id @default(uuid())
+  assetId         String
+  outbreakType    OutbreakType
+  diseaseName     String
+  riskLevel       RiskLevel
+  detectedAt      DateTime     @default(now())
+  conditions      Json
+  degreeDays      Float?
+  alertSent       Boolean      @default(false)
+  alertSentAt     DateTime?
+  recommendation  String?
+  isActive        Boolean      @default(true)
+  resolvedAt      DateTime?
+  
+  asset           Asset        @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  
+  @@index([assetId])
+  @@index([outbreakType])
+  @@index([riskLevel])
+  @@index([detectedAt])
+}
